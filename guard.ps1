@@ -1,5 +1,5 @@
 # ============================================================
-#  guard.ps1 — NEON ARCADE link watchdog
+#  guard.ps1 - WINDO link watchdog
 #
 #  Checks that the CURRENT link still serves the site. If it's
 #  dead (repo deleted, GitHub hiccup, link taken down), it runs
@@ -39,7 +39,7 @@ $alive = $false
 if ($current) {
     try {
         $r = Invoke-WebRequest -Uri $current -UseBasicParsing -TimeoutSec 25 -ErrorAction Stop
-        if ($r.StatusCode -eq 200 -and $r.Content -match "DeskHub") { $alive = $true }
+        if ($r.StatusCode -eq 200 -and $r.Content -match "WINDO") { $alive = $true }
     } catch { }
 }
 

@@ -1,5 +1,5 @@
 /* ============================================================
-   NEON ARCADE — tabs, settings, search, feed, games, links.
+   WINDO — tabs, settings, search, feed, games, links.
    CURRENT_LINK / MIRRORS are rotated automatically by publish.ps1
    whenever a fresh mirror link is created.
    ============================================================ */
@@ -7,8 +7,8 @@
   "use strict";
 
   // ---------- mirror links (publish.ps1 rotates these) ----------
-  const CURRENT_LINK = "https://OMalley1112.github.io/neon-hub-im9ma/";
-  const MIRRORS = ["https://OMalley1112.github.io/neon-hub-10l4a/", "https://OMalley1112.github.io/neon-hub-i95fr/", "https://OMalley1112.github.io/neon-hub-iup7n/", "https://OMalley1112.github.io/neon-hub-u0bzk/", "https://OMalley1112.github.io/neon-hub-q7m3d/", "https://OMalley1112.github.io/neon-arcade-yczbv/", "https://OMalley1112.github.io/neon-arcade-uzh9k/", "https://OMalley1112.github.io/neon-arcade-ino5w/"];
+  const CURRENT_LINK = "https://OMalley1112.github.io/neon-hub-u6489/";
+  const MIRRORS = ["https://OMalley1112.github.io/neon-hub-im9ma/", "https://OMalley1112.github.io/neon-hub-10l4a/", "https://OMalley1112.github.io/neon-hub-i95fr/", "https://OMalley1112.github.io/neon-hub-iup7n/", "https://OMalley1112.github.io/neon-hub-u0bzk/", "https://OMalley1112.github.io/neon-hub-q7m3d/", "https://OMalley1112.github.io/neon-arcade-yczbv/", "https://OMalley1112.github.io/neon-arcade-uzh9k/", "https://OMalley1112.github.io/neon-arcade-ino5w/"];
 
   const $ = id => document.getElementById(id);
 
@@ -1136,7 +1136,7 @@
   const aiStatus = $("aiStatus");
 
   const AI_SYSTEM =
-    "You are NEON, a friendly, witty AI assistant living inside an unblocked games website called NEON ARCADE. " +
+    "You are WINDO, a friendly, witty AI assistant living inside an unblocked games website called WINDO. " +
     "The site has DOOM 1993 running in-page, in-site YouTube search, a TikTok video feed, a Spotify player, " +
     "an OS desktop mode with widgets and windows, and this chat. " +
     "Keep replies SHORT (usually under 120 words), fun and conversational. Plain text only: no markdown tables, " +
@@ -1178,7 +1178,7 @@
     aiLog.innerHTML = "";
     if (!chat.length) {
       aiLog.innerHTML =
-        '<div class="chat-empty">&#129302; <b>Hey, I\'m NEON.</b><br>' +
+        '<div class="chat-empty">&#129302; <b>Hey, I\'m WINDO.</b><br>' +
         "Ask me anything &mdash; homework, jokes, game ideas, what to watch, how to beat a level.<br>" +
         "I run right here in your browser, so nothing is sent to a school server.</div>";
     } else {
@@ -1198,9 +1198,9 @@
   function aiClean(raw) {
     let s = String(raw || "").replace(/\r/g, "").trim();
     // if the model echoed the transcript back, keep only the last answer
-    const cut = Math.max(s.lastIndexOf("\nNEON:"), s.lastIndexOf("\nAssistant:"), s.lastIndexOf("\nAI:"), s.lastIndexOf("\nUser:"));
+    const cut = Math.max(s.lastIndexOf("\nWINDO:"), s.lastIndexOf("\nAssistant:"), s.lastIndexOf("\nAI:"), s.lastIndexOf("\nUser:"));
     if (cut > 0) s = s.slice(cut);
-    s = s.replace(/^\s*(NEON|Assistant|AI)\s*:\s*/i, "");
+    s = s.replace(/^\s*(WINDO|Assistant|AI)\s*:\s*/i, "");
     const nxt = s.search(/\n\s*(User|Human)\s*:\s*/i);
     if (nxt > -1) s = s.slice(0, nxt);
     return s.trim() || "(I didn't get a reply that time — try again.)";
@@ -1269,11 +1269,11 @@
         } else {
           // GET path: MUST be one line (newlines in the path → 404) and short
           const q = msgs.slice(-4)
-            .map(m => (m.role === "user" ? "User: " : m.role === "system" ? "" : "NEON: ") + String(m.content))
+            .map(m => (m.role === "user" ? "User: " : m.role === "system" ? "" : "WINDO: ") + String(m.content))
             .join(" ")
             .replace(/\s+/g, " ")
             .slice(0, 700);
-          const u = AI_URL + encodeURIComponent("Reply as NEON, short and fun, plain text. " + q) +
+          const u = AI_URL + encodeURIComponent("Reply as WINDO, short and fun, plain text. " + q) +
                     "?cb=" + Date.now() + "_" + i + (step.model ? "&model=" + step.model : "");
           r = await fetch(u, { signal: aiCtrl.signal });
         }
@@ -1340,7 +1340,7 @@
     if (/\brandom number\b/.test(low)) return "Your number: " + (1 + Math.floor(Math.random() * 100)) + ".";
     if (/\bjoke\b/.test(low)) return OFFLINE_JOKES[Math.floor(Math.random() * OFFLINE_JOKES.length)];
     if (/\bwho are you\b/.test(low))
-      return "I'm NEON, the chat built into NEON ARCADE. The live AI model is resting for a moment, so I'm answering from my offline brain — maths, jokes, time and site help all still work.";
+      return "I'm WINDO, the chat built into WINDO. The live AI model is resting for a moment, so I'm answering from my offline brain — maths, jokes, time and site help all still work.";
     if (/\bwhat can you do\b/.test(low) || /\bhelp\b/.test(low))
       return "Offline mode: I can do sums (try \"17 * 23\"), tell the time or date, flip a coin, roll dice and tell jokes. The full AI comes back as soon as the service is reachable — just hit Send again in a minute.";
 
@@ -1417,7 +1417,7 @@
 
   $("aiCopy").addEventListener("click", e => {
     if (!chat.length) return;
-    copyText(chat.map(m => (m.role === "me" ? "You: " : "NEON: ") + m.text).join("\n\n"), e.currentTarget);
+    copyText(chat.map(m => (m.role === "me" ? "You: " : "WINDO: ") + m.text).join("\n\n"), e.currentTarget);
   });
 
   $("aiChips").addEventListener("click", e => {
@@ -1503,15 +1503,17 @@
   });
 
   // ============================================================
-  // 9. OS MODE — desktop: menu bar, widgets, dock, floating windows
+  // 9. OS MODE — the WINDO desktop: start menu, taskbar, icons, windows
   // ============================================================
   const osLayer = $("osLayer");
   const osWins  = $("osWins");
-  const osDock  = $("osDock");
+  const osTasks = $("osTasks");
+  const osIcons = $("osIcons");
   const mainEl  = document.querySelector("main");
   const OS_ORDER = mainEl ? [...mainEl.querySelectorAll(".panel")].map(p => p.id) : [];
   let osOn = false;
   let osZ = 21;
+  let osActive = null;               // window shown as pressed in the taskbar
 
   const OS_APPS = [
     { id: "browser",  label: "Browser",  glyph: "\u{1F310}", tint: "linear-gradient(150deg,#5ac8fa,#0a84ff)" },
@@ -1527,10 +1529,13 @@
     { id: "weather",  label: "Weather",  glyph: "\u2601",     tint: "linear-gradient(150deg,#7fd0ff,#1976d2)" },
     { id: "widgets",  label: "Widgets",  glyph: "\u{1F4CA}", tint: "linear-gradient(150deg,#4dd0ff,#2b6bff)" },
     { id: "settings", label: "Settings", glyph: "\u2699",     tint: "linear-gradient(150deg,#a5a5b0,#5c5c66)" },
+    { id: "search",   label: "Search",   glyph: "\u{1F50D}", tint: "linear-gradient(150deg,#9ec5ff,#3f7fe0)" },
     { id: "links",    label: "Get More Links", glyph: "\u{1F517}", tint: "linear-gradient(150deg,#8affc1,#0a9d5c)" }
   ];
   // apps that are one of the existing page panels (everything else is built on the fly)
   const OS_PANELS = { doom: 1, youtube: 1, spotify: 1, tiktok: 1, ai: 1, settings: 1, links: 1 };
+  // elements that live on the desktop and get borrowed by their window
+  const OS_BORROW = { search: "osSearchForm", widgets: "osGrid" };
   const osOpen = new Map();          // id -> { el, body }
 
   // ---------------------------------------------------------- media hooks
@@ -2077,22 +2082,19 @@
 
   // ---------------------------------------------------------- window chrome
   function osMakeWindow(id, title) {
+    const app = OS_APPS.find(a => a.id === id);
     const w = document.createElement("div");
     w.className = "os-win";
     w.dataset.app = id;
     w.innerHTML =
       '<div class="os-win-bar">' +
-        '<div class="os-lights">' +
-          '<button class="lg-r" data-a="close" title="Close"></button>' +
-          '<button class="lg-y" data-a="min" title="Hide"></button>' +
-          '<button class="lg-g" data-a="max" title="Maximise"></button>' +
-        "</div>" +
-        '<div class="os-win-nav">' +
-          '<button data-a="back" title="Back">\u2039</button>' +
-          '<button data-a="fwd" title="Forward">\u203A</button>' +
-        "</div>" +
+        '<span class="os-win-ico">' + (app ? app.glyph : "\u25A3") + "</span>" +
         '<div class="os-win-title">' + title + "</div>" +
-        '<div class="os-win-lock">\u{1F512}</div>' +
+        '<div class="os-lights">' +
+          '<button class="lg-min" data-a="min" title="Minimise"><svg viewBox="0 0 10 10"><path d="M2 7.2h6"/></svg></button>' +
+          '<button class="lg-max" data-a="max" title="Maximise"><svg viewBox="0 0 10 10"><rect x="2.2" y="2.7" width="5.6" height="5" rx="0.6"/><path d="M2.2 4h5.6"/></svg></button>' +
+          '<button class="lg-close" data-a="close" title="Close"><svg viewBox="0 0 10 10"><path d="M2.7 2.7l4.6 4.6M7.3 2.7l-4.6 4.6"/></svg></button>' +
+        "</div>" +
       "</div>" +
       '<div class="os-win-body"></div>';
 
@@ -2119,12 +2121,8 @@
       e.stopPropagation();
       const a = b.dataset.a;
       if (a === "close") osCloseApp(id);
-      else if (a === "min") { w.classList.add("min"); syncDock(); }
+      else if (a === "min") { w.classList.add("min"); osActive = null; syncDock(); }
       else if (a === "max") w.classList.toggle("max");
-    }));
-    w.querySelectorAll(".os-win-nav button").forEach(b => b.addEventListener("click", e => {
-      e.stopPropagation();
-      toast("This window has one page \u2014 nothing to go back to.");
     }));
     bar.addEventListener("dblclick", e => { if (!e.target.closest("button")) w.classList.toggle("max"); });
 
@@ -2162,23 +2160,27 @@
   function osFocus(id) {
     const rec = osOpen.get(id);
     if (!rec) return;
+    osActive = id;
     rec.el.style.zIndex = ++osZ;
-    if (rec.el.classList.contains("min")) { rec.el.classList.remove("min"); syncDock(); }
+    osOpen.forEach((r, k) => r.el.classList.toggle("act", k === id));
+    if (rec.el.classList.contains("min")) rec.el.classList.remove("min");
+    syncDock();
   }
 
   function osOpenApp(id) {
     const app = OS_APPS.find(a => a.id === id);
     if (!app || !osOn) return;
+    osStartClose(); osLpClose();
     if (osOpen.has(id)) { osFocus(id); return; }
 
     const rec = osMakeWindow(id, app.label);
     osOpen.set(id, rec);
 
-    if (id === "widgets") {
-      // the widget grid lives on the wallpaper; the window borrows it
-      const grid = document.getElementById("osGrid");
-      if (!grid) { rec.el.remove(); osOpen.delete(id); return; }
-      rec.body.appendChild(grid);
+    if (OS_BORROW[id]) {
+      // the element lives on the desktop; the window borrows it
+      const el = document.getElementById(OS_BORROW[id]);
+      if (!el) { rec.el.remove(); osOpen.delete(id); return; }
+      rec.body.appendChild(el);
     } else if (OS_PANELS[id]) {
       const panel = document.getElementById("panel-" + id);
       if (!panel) { rec.el.remove(); osOpen.delete(id); return; }
@@ -2193,8 +2195,7 @@
     }
 
     osFocus(id);
-    syncDock();
-    const btn = osDock && osDock.querySelector('.os-app[data-app="' + id + '"]');
+    const btn = osTasks && osTasks.querySelector('.os-task-btn[data-app="' + id + '"]');
     if (btn) {
       btn.classList.remove("bounce");
       void btn.offsetWidth;
@@ -2211,79 +2212,225 @@
     osOpen.delete(id);                    // state first — a reopen during the
     osMediaLeave(id);                     // close animation must be clean
 
-    if (id === "widgets") {
-      const grid = document.getElementById("osGrid");
-      const desk = document.getElementById("osDesk");
-      const wins = document.getElementById("osWins");
-      if (grid && desk && wins) desk.insertBefore(grid, wins);
+    if (OS_BORROW[id]) {
+      const el = document.getElementById(OS_BORROW[id]);
+      const desk = $("osDesk");
+      const wins = $("osWins");
+      if (el && desk && wins) desk.insertBefore(el, wins);
     } else if (OS_PANELS[id]) {
       const panel = document.getElementById("panel-" + id);
       if (panel) { panel.classList.remove("active"); mainEl.appendChild(panel); }
     }
-    rec.el.classList.add("closing");      // spring out, then remove
+    if (osActive === id) osActive = osOpen.size ? osOpen.keys().next().value : null;
+    rec.el.classList.add("closing");      // quick fade, then remove
     setTimeout(() => { try { rec.el.remove(); } catch (e) {} }, 170);
     syncDock();
   }
 
+  // taskbar buttons — one per open window, pressed while focused
   function syncDock() {
-    [...osDock.children].forEach(b => b.classList.toggle("open", osOpen.has(b.dataset.app)));
-  }
-
-  // ---------------------------------------------------------- dock
-  function osBuildDock() {
-    if (!osDock) return;
-    osDock.innerHTML = "";
-    const lp = document.createElement("button");
-    lp.type = "button";
-    lp.className = "os-app os-app-lp";
-    lp.dataset.app = "launchpad";
-    lp.dataset.label = "Launchpad";
-    lp.style.setProperty("--i", "0");
-    lp.style.background = "linear-gradient(150deg,#ff5f9e,#a020f0)";
-    lp.innerHTML = "<span>\u229E</span><i class=\"os-dot\"></i>";
-    lp.title = "Launchpad — all apps";
-    lp.addEventListener("click", osLpToggle);
-    osDock.appendChild(lp);
-    OS_APPS.forEach((a, i) => {
+    if (!osTasks) return;
+    osTasks.innerHTML = "";
+    osOpen.forEach((rec, id) => {
+      const app = OS_APPS.find(a => a.id === id);
+      const min = rec.el.classList.contains("min");
       const b = document.createElement("button");
       b.type = "button";
-      b.className = "os-app";
-      b.dataset.app = a.id;
-      b.dataset.label = a.label;
-      b.style.setProperty("--i", String(i + 1));
-      b.style.background = a.tint;
-      b.innerHTML = "<span>" + a.glyph + '</span><i class="os-dot"></i>';
-      b.title = a.label;
-      b.addEventListener("click", () => osOpenApp(a.id));
-      osDock.appendChild(b);
+      b.dataset.app = id;
+      b.className = "os-task-btn" + (id === osActive && !min ? " act" : "");
+      b.title = app ? app.label : id;
+      b.innerHTML = "<i>" + (app ? app.glyph : "\u25A3") + "</i><span>" + (app ? app.label : id) + "</span>";
+      b.addEventListener("click", () => {
+        if (min || id !== osActive) osFocus(id);
+        else { rec.el.classList.add("min"); osActive = null; syncDock(); }
+      });
+      osTasks.appendChild(b);
     });
   }
 
-  // ---------------------------------------------------------- desktop widgets
+  // ---------------------------------------------------------- dock
+  // ---------------------------------------------------------- desktop icons
+  function osBuildIcons() {
+    if (!osIcons) return;
+    osIcons.innerHTML = "";
+    OS_APPS.forEach(a => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "os-icon";
+      b.dataset.app = a.id;
+      b.title = a.label;
+      b.innerHTML = '<span class="os-ico-g">' + a.glyph + '</span><span class="os-ico-l">' + a.label + "</span>";
+      b.addEventListener("click", () => {
+        osStartClose(); osLpClose();
+        b.classList.add("sel");
+        setTimeout(() => b.classList.remove("sel"), 700);
+        osOpenApp(a.id);
+      });
+      osIcons.appendChild(b);
+    });
+  }
+
+  // ---------------------------------------------------------- wallpapers (canvas)
+  const OS_WALLS = ["bliss", "synth", "cosmos", "mint"];
+  const OS_WALL_NAMES = { bliss: "Bliss", synth: "Synthwave", cosmos: "Deep Cosmos", mint: "Mint Frost" };
+  let osWall = "bliss";
+
+  const OS_PAINT = {
+    // XP "Bliss": blue sky, puffy clouds, rolling green hill
+    bliss(g, w, h) {
+      const sky = g.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, "#2f7ad6");
+      sky.addColorStop(0.45, "#7dc0ee");
+      sky.addColorStop(0.72, "#cfe9f8");
+      sky.addColorStop(1, "#eaf6fd");
+      g.fillStyle = sky;
+      g.fillRect(0, 0, w, h);
+
+      const sun = g.createRadialGradient(w * 0.24, -h * 0.1, 10, w * 0.24, -h * 0.1, Math.max(w, h) * 0.5);
+      sun.addColorStop(0, "rgba(255,255,255,.5)");
+      sun.addColorStop(1, "rgba(255,255,255,0)");
+      g.fillStyle = sun;
+      g.fillRect(0, 0, w, h);
+
+      const puff = (cx, cy, r) => {
+        const rg = g.createRadialGradient(cx, cy, r * 0.1, cx, cy, r);
+        rg.addColorStop(0, "rgba(255,255,255,.95)");
+        rg.addColorStop(0.6, "rgba(255,255,255,.7)");
+        rg.addColorStop(1, "rgba(255,255,255,0)");
+        g.fillStyle = rg;
+        g.beginPath();
+        g.ellipse(cx, cy, r, r * 0.7, 0, 0, 6.3);
+        g.fill();
+      };
+      let seed = 7;
+      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      for (let c = 0; c < 9; c++) {
+        const cx = rnd() * w;
+        const cy = h * (0.05 + rnd() * 0.36);
+        const base = 40 + rnd() * 90;
+        for (let p = 0; p < 6; p++) {
+          puff(cx + (rnd() - 0.5) * base * 2.4, cy + (rnd() - 0.5) * base * 0.7, base * (0.45 + rnd() * 0.6));
+        }
+      }
+
+      // far hill
+      g.fillStyle = "#8fc463";
+      g.beginPath();
+      g.moveTo(0, h);
+      g.lineTo(0, h * 0.66);
+      g.bezierCurveTo(w * 0.3, h * 0.56, w * 0.6, h * 0.6, w, h * 0.55);
+      g.lineTo(w, h);
+      g.closePath();
+      g.fill();
+
+      // main hill
+      const hill = g.createLinearGradient(0, h * 0.5, 0, h);
+      hill.addColorStop(0, "#7cb846");
+      hill.addColorStop(0.4, "#5ea634");
+      hill.addColorStop(1, "#33771f");
+      g.fillStyle = hill;
+      g.beginPath();
+      g.moveTo(0, h);
+      g.lineTo(0, h * 0.72);
+      g.bezierCurveTo(w * 0.2, h * 0.6, w * 0.4, h * 0.56, w * 0.56, h * 0.6);
+      g.bezierCurveTo(w * 0.74, h * 0.65, w * 0.88, h * 0.68, w, h * 0.63);
+      g.lineTo(w, h);
+      g.closePath();
+      g.fill();
+    },
+
+    synth(g, w, h) {
+      const sky = g.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, "#12002f");
+      sky.addColorStop(0.55, "#3b0a6e");
+      sky.addColorStop(0.8, "#8f1470");
+      sky.addColorStop(1, "#ff5f2e");
+      g.fillStyle = sky;
+      g.fillRect(0, 0, w, h);
+
+      const r = Math.min(w, h) * 0.17;
+      const sun = g.createLinearGradient(0, h * 0.74 - r, 0, h * 0.74 + r);
+      sun.addColorStop(0, "#ffe66b");
+      sun.addColorStop(1, "#ff3c7f");
+      g.fillStyle = sun;
+      g.beginPath();
+      g.arc(w * 0.5, h * 0.74, r, 0, 6.3);
+      g.fill();
+      g.fillStyle = "rgba(18,0,47,.92)";
+      for (let i = 0; i < 5; i++) g.fillRect(w * 0.5 - r, h * 0.74 - r + 14 + i * 15, r * 2, 4 + i * 2);
+
+      g.strokeStyle = "rgba(255,95,140,.75)";
+      g.lineWidth = 1.5;
+      const hz = h * 0.78;
+      for (let i = -12; i <= 12; i++) {
+        g.beginPath();
+        g.moveTo(w * 0.5 + i * (w / 8), hz);
+        g.lineTo(w * 0.5 + i * w * 0.9, h);
+        g.stroke();
+      }
+      for (let i = 1; i < 8; i++) {
+        const y = hz + (h - hz) * (i * i) / 64;
+        g.beginPath();
+        g.moveTo(0, y);
+        g.lineTo(w, y);
+        g.stroke();
+      }
+    },
+
+    cosmos(g, w, h) {
+      const bg = g.createLinearGradient(0, 0, 0, h);
+      bg.addColorStop(0, "#03030c");
+      bg.addColorStop(0.55, "#0a0a22");
+      bg.addColorStop(1, "#12103a");
+      g.fillStyle = bg;
+      g.fillRect(0, 0, w, h);
+
+      const neb = (x, y, r, col) => {
+        const rg = g.createRadialGradient(x, y, 0, x, y, r);
+        rg.addColorStop(0, col);
+        rg.addColorStop(1, "rgba(0,0,0,0)");
+        g.fillStyle = rg;
+        g.fillRect(0, 0, w, h);
+      };
+      neb(w * 0.78, h * 0.18, Math.max(w, h) * 0.5, "rgba(122,92,255,.35)");
+      neb(w * 0.15, h * 0.75, Math.max(w, h) * 0.4, "rgba(0,240,255,.16)");
+
+      for (let i = 0; i < 240; i++) {
+        const a = 0.25 + Math.random() * 0.7;
+        g.fillStyle = "rgba(255,255,255," + a.toFixed(2) + ")";
+        const s = Math.random() < 0.12 ? 2 : 1.3;
+        g.fillRect(Math.random() * w, Math.random() * h * 0.92, s, s);
+      }
+    },
+
+    mint(g, w, h) {
+      const bg = g.createLinearGradient(0, 0, 0, h);
+      bg.addColorStop(0, "#03202b");
+      bg.addColorStop(0.55, "#06414a");
+      bg.addColorStop(1, "#0a5f5a");
+      g.fillStyle = bg;
+      g.fillRect(0, 0, w, h);
+      const glow = g.createRadialGradient(w * 0.5, h * 1.15, 10, w * 0.5, h * 1.15, Math.max(w, h) * 0.7);
+      glow.addColorStop(0, "rgba(120,255,214,.45)");
+      glow.addColorStop(1, "rgba(120,255,214,0)");
+      g.fillStyle = glow;
+      g.fillRect(0, 0, w, h);
+    }
+  };
+
   function osSky() {
-    const box = $("osSnow");
-    if (!box || box.dataset.done) return;
-    box.dataset.done = "1";
-    let html = "", i;
-    for (i = 0; i < 90; i++) {
-      html += '<b class="star" style="left:' + (Math.random() * 100).toFixed(2) + "%;top:" +
-              (Math.random() * 74).toFixed(2) + "%;animation-delay:-" + (Math.random() * 4).toFixed(1) +
-              "s;opacity:" + (0.25 + Math.random() * 0.7).toFixed(2) + '"></b>';
-    }
-    for (i = 0; i < 70; i++) {
-      html += '<i class="flake" style="left:' + (Math.random() * 100).toFixed(2) + "%;" +
-              "animation-duration:" + (6 + Math.random() * 7).toFixed(1) + "s;" +
-              "animation-delay:-" + (Math.random() * 13).toFixed(1) + "s;" +
-              "opacity:" + (0.35 + Math.random() * 0.6).toFixed(2) + '"></i>';
-    }
-    // shooting stars — rare, long-streak, random diagonal passes
-    for (i = 0; i < 5; i++) {
-      html += '<i class="shoot" style="left:' + (8 + Math.random() * 74).toFixed(1) + "%;" +
-              "top:" + (4 + Math.random() * 46).toFixed(1) + "%;" +
-              "animation-duration:" + (10 + Math.random() * 8).toFixed(1) + "s;" +
-              "animation-delay:-" + (Math.random() * 16).toFixed(1) + 's"></i>';
-    }
-    box.innerHTML = html;
+    const c = $("osWallC");
+    if (!c || !c.getContext) return;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    c.width = Math.max(1, Math.round(w * dpr));
+    c.height = Math.max(1, Math.round(h * dpr));
+    c.style.width = w + "px";
+    c.style.height = h + "px";
+    const g = c.getContext("2d");
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    (OS_PAINT[osWall] || OS_PAINT.bliss)(g, w, h);
   }
 
   // ---------------------------------------------------------- boot splash
@@ -2296,7 +2443,7 @@
     el.id = "osBoot";
     el.innerHTML =
       '<div class="os-boot-core">' +
-        '<div class="os-boot-logo">NEON<i>/</i>OS</div>' +
+        '<div class="os-boot-logo"><span class="win-flag"><i></i><i></i><i></i><i></i></span>WINDO</div>' +
         '<div class="os-boot-bar"><u></u></div>' +
         '<div class="os-boot-msg">starting desktop &middot; click to skip</div>' +
       "</div>";
@@ -2313,25 +2460,21 @@
   }
 
   // ---------------------------------------------------------- wallpapers
-  const OS_WALLS = ["", "wall-synth", "wall-cosmos", "wall-mint"];
-  const OS_WALL_NAMES = { "": "Aurora Night", "wall-synth": "Synthwave", "wall-cosmos": "Deep Cosmos", "wall-mint": "Mint Frost" };
   function osWallpaper(step) {
     if (!osLayer) return;
-    let idx = 0;
-    try { idx = Math.max(0, OS_WALLS.indexOf(localStorage.getItem("na_wall") || "")); } catch (e) {}
+    let idx = OS_WALLS.indexOf(osWall);
+    if (idx < 0) idx = 0;
     idx = (idx + (step || 1) + OS_WALLS.length) % OS_WALLS.length;
-    OS_WALLS.forEach(c => { if (c) osLayer.classList.remove(c); });
-    if (OS_WALLS[idx]) osLayer.classList.add(OS_WALLS[idx]);
-    try { localStorage.setItem("na_wall", OS_WALLS[idx]); } catch (e) {}
-    toast("Wallpaper \u2014 " + OS_WALL_NAMES[OS_WALLS[idx]]);
+    osWall = OS_WALLS[idx];
+    try { localStorage.setItem("na_wall", osWall); } catch (e) {}
+    osSky();
+    toast("Wallpaper \u2014 " + OS_WALL_NAMES[osWall]);
   }
   function osWallRestore() {
-    if (!osLayer) return;
     let w = "";
     try { w = localStorage.getItem("na_wall") || ""; } catch (e) {}
-    if (OS_WALLS.indexOf(w) < 0) w = "";
-    OS_WALLS.forEach(c => { if (c) osLayer.classList.remove(c); });
-    if (w) osLayer.classList.add(w);
+    osWall = OS_WALLS.indexOf(w) >= 0 ? w : "bliss";
+    osSky();
   }
 
   // ---------------------------------------------------------- context menu
@@ -2346,12 +2489,13 @@
     m.id = "osCtx";
     m.hidden = true;
     m.innerHTML =
+      '<button data-c="refresh">&#8635; Refresh</button>' +
       '<button data-c="wall">&#127912; Change wallpaper</button>' +
-      '<button data-c="games">&#127918; Open Games</button>' +
-      '<button data-c="search">&#128269; Search the web</button>' +
       '<div class="os-ctx-sep"></div>' +
-      '<button data-c="refresh">&#8635; Refresh desktop</button>' +
-      '<button data-c="about">&#8505; About NEON/OS</button>';
+      '<button data-c="games">&#127918; Open Games</button>' +
+      '<button data-c="search">&#128269; Search</button>' +
+      '<div class="os-ctx-sep"></div>' +
+      '<button data-c="about">&#8505; Properties</button>';
     m.addEventListener("click", e => {
       const b = e.target.closest("button");
       if (!b) return;
@@ -2359,9 +2503,9 @@
       const a = b.dataset.c;
       if (a === "wall") osWallpaper(1);
       else if (a === "games") osOpenApp("games");
-      else if (a === "search") { const si = $("osSearchIn"); if (si) { si.focus(); si.select(); } }
+      else if (a === "search") osOpenApp("search");
       else if (a === "refresh") { osSky(); toast("Desktop refreshed."); }
-      else if (a === "about") toast("NEON/OS \u2014 14 apps, wallpapers, launchpad. Right-click the desktop for more.");
+      else if (a === "about") toast("WINDO/OS \u2014 15 apps, wallpapers, start menu. Right-click the desktop for this menu.");
       try { beep(700, 0.05); } catch (e) {}
     });
     osLayer.appendChild(m);
@@ -2372,17 +2516,20 @@
     m.hidden = false;
     m.classList.remove("in");
     m.style.left = "0px"; m.style.top = "0px";
-    const w = 208, h = 236;
+    const w = m.offsetWidth || 202;
+    const h = m.offsetHeight || 170;
     m.style.left = Math.max(6, Math.min(x, window.innerWidth - w - 8)) + "px";
-    m.style.top = Math.max(40, Math.min(y, window.innerHeight - h - 8)) + "px";
+    m.style.top = Math.max(6, Math.min(y, window.innerHeight - h - 38)) + "px";
     void m.offsetWidth;
     m.classList.add("in");
   }
 
-  // ---------------------------------------------------------- launchpad
+  // ---------------------------------------------------------- all programs (XP flyout)
   function osLpClose() {
     const lp = document.getElementById("osLp");
-    if (lp) { lp.classList.remove("on"); setTimeout(() => { if (lp && !lp.classList.contains("on")) lp.hidden = true; }, 240); }
+    if (lp) { lp.classList.remove("on"); setTimeout(() => { if (lp && !lp.classList.contains("on")) lp.hidden = true; }, 180); }
+    const ap = $("osAllProg");
+    if (ap) ap.classList.remove("on");
   }
   function osLpToggle() {
     if (!osLayer) return;
@@ -2394,39 +2541,26 @@
       lp.hidden = true;
       const apps = OS_APPS.map(a =>
         '<button class="os-lp-app" data-app="' + a.id + '" data-name="' + a.label.toLowerCase() + '">' +
-        '<i style="background:' + a.tint + '">' + a.glyph + "</i><span>" + a.label + "</span></button>").join("");
+        "<i>" + a.glyph + "</i><span>" + a.label + "</span></button>").join("");
       lp.innerHTML =
         '<div class="os-lp-box">' +
-          '<input class="os-lp-in" type="text" placeholder="Search apps\u2026" autocomplete="off" spellcheck="false">' +
           '<div class="os-lp-grid">' + apps + "</div>" +
-          '<div class="os-lp-hint">Esc to close &middot; click an app to open it</div>' +
+          '<div class="os-lp-hint">Esc to close &middot; pick a program</div>' +
         "</div>";
       osLayer.appendChild(lp);
       lp.addEventListener("click", e => {
-        if (e.target === lp) { osLpClose(); return; }
         const b = e.target.closest(".os-lp-app");
         if (b) { osLpClose(); osOpenApp(b.dataset.app); }
       });
-      const inp = lp.querySelector(".os-lp-in");
-      if (inp) inp.addEventListener("input", () => {
-        const q = inp.value.trim().toLowerCase();
-        lp.querySelectorAll(".os-lp-app").forEach(a => {
-          a.hidden = !!q && a.dataset.name.indexOf(q) === -1;
-        });
-      });
-      if (inp) inp.addEventListener("keydown", e => {
-        if (e.key === "Enter") {
-          const first = [...lp.querySelectorAll(".os-lp-app")].find(a => !a.hidden);
-          if (first) { osLpClose(); osOpenApp(first.dataset.app); }
-        }
-      });
     }
     if (lp.classList.contains("on")) { osLpClose(); return; }
+    // on narrow screens the flyout would land off-screen — drop the start menu first
+    if (window.innerWidth < 780) osStartClose();
     lp.hidden = false;
     void lp.offsetWidth;
     lp.classList.add("on");
-    const inp = lp.querySelector(".os-lp-in");
-    if (inp) { inp.value = ""; lp.querySelectorAll(".os-lp-app").forEach(a => { a.hidden = false; }); setTimeout(() => { try { inp.focus(); } catch (e) {} }, 120); }
+    const ap = $("osAllProg");
+    if (ap) ap.classList.add("on");
     try { beep(760, 0.05); } catch (e) {}
   }
 
@@ -2488,30 +2622,32 @@
     });
   }
 
-  // ---------------------------------------------------------- menu bar
-  function osCloseDrops() {
-    document.querySelectorAll(".os-drop").forEach(d => { d.hidden = true; });
-    document.querySelectorAll(".os-menu").forEach(m => m.classList.remove("on"));
+  // ---------------------------------------------------------- start menu
+  function osStartClose() {
+    const m = $("osStartMenu");
+    if (m) m.hidden = true;
+    const b = $("osStartBtn");
+    if (b) { b.classList.remove("on"); b.setAttribute("aria-expanded", "false"); }
   }
-  function osToggleDrop(btn, drop) {
-    const open = !drop.hidden;
-    osCloseDrops();
-    if (open) return;
-    if (drop.id === "osDropWindow") {
-      const rows = [...osOpen.keys()].map(id => {
-        const a = OS_APPS.find(x => x.id === id);
-        return '<button data-app="' + id + '">' + (a ? a.label : id) + "</button>";
-      }).join("");
-      drop.innerHTML = "<b>Open windows</b>" +
-        (rows || '<span>None open.</span>') +
-        (osOpen.size ? '<div class="os-drop-sep"></div><button data-app="__closeall">Close all</button>' : "");
-      drop.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
-        if (b.dataset.app === "__closeall") [...osOpen.keys()].forEach(osCloseApp);
-        else { osFocus(b.dataset.app); osCloseDrops(); }
-      }));
-    }
-    drop.hidden = false;
-    btn.classList.add("on");
+  function osStartToggle() {
+    const m = $("osStartMenu");
+    if (!m) return;
+    if (!m.hidden) { osStartClose(); return; }
+    osLpClose();
+    m.hidden = false;
+    const b = $("osStartBtn");
+    if (b) { b.classList.add("on"); b.setAttribute("aria-expanded", "true"); }
+    try { beep(760, 0.05); } catch (e) {}
+  }
+
+  // ---------------------------------------------------------- turn off computer
+  function osShutdownOpen() {
+    const s = $("osShutdown");
+    if (s) s.hidden = false;
+  }
+  function osShutdownClose() {
+    const s = $("osShutdown");
+    if (s) s.hidden = true;
   }
 
   // ---------------------------------------------------------- mode switching
@@ -2522,35 +2658,25 @@
   function osEnterMode() {
     if (osOn || !osLayer) return;
     osOn = true;
-    osSky();
     osWallRestore();
     osBoot();
     document.body.classList.add("os-mode");
     osLayer.hidden = false;
     try { localStorage.setItem("na_mode", "os"); } catch (e) {}
-    // re-stage the dock entrance each visit
-    if (osDock) {
-      osDock.classList.remove("intro");
-      void osDock.offsetWidth;
-      osDock.classList.add("intro");
-      setTimeout(() => { try { osDock.classList.remove("intro"); } catch (e) {} }, 1600);
-    }
     osTick(); osCalendar(); osWxHours(); osFocusInit(); osTasksInit();
-    // Clean desktop first (reference layout): no window until you ask for one.
-    if (osOpen.size === 0) {
-      const si = $("osSearchIn");
-      if (si) setTimeout(() => { try { si.focus(); } catch (e) {} }, 140);
-    }
-    toast("OS mode \u2014 search from the desktop or tap an app icon.");
+    // Clean desktop first: no window until you ask for one.
+    toast("Welcome to WINDO \u2014 click start or an icon. Turn Off Computer leaves.");
   }
 
   function osExitMode() {
     if (!osOn) return;
     [...osOpen.keys()].forEach(osCloseApp);
+    osStartClose(); osLpClose(); osShutdownClose();
     osRestorePanels();
     osOn = false;
+    osActive = null;
     document.body.classList.remove("os-mode");
-    if (osLayer) osLayer.hidden = true;
+    if (osLayer) { osLayer.hidden = true; osLayer.classList.remove("off"); }
     try { localStorage.setItem("na_mode", "browser"); } catch (e) {}
     const b = document.querySelector(".tab-btn.active");
     showTab(b ? b.dataset.tab : "home");
@@ -2558,12 +2684,10 @@
 
   function initOsMode() {
     if (!osLayer) return;
-    osBuildDock();
+    osBuildIcons();
 
     const enter = $("osEnter");
     if (enter) enter.addEventListener("click", osEnterMode);
-    const exit = $("osExit");
-    if (exit) exit.addEventListener("click", osExitMode);
 
     // desktop search — same engine as the Browser window's omnibox
     const sform = $("osSearchForm");
@@ -2583,17 +2707,46 @@
       try { beep(700, 0.05); } catch (err) {}
     });
 
-    const gml = $("osGml");
-    if (gml) gml.addEventListener("click", () => osOpenApp("links"));
-
-    const mw = $("osMWindow"), dw = $("osDropWindow");
-    if (mw && dw) mw.addEventListener("click", e => { e.stopPropagation(); osToggleDrop(mw, dw); });
-    const mh = $("osMHelp"), dh = $("osDropHelp");
-    if (mh && dh) mh.addEventListener("click", e => { e.stopPropagation(); osToggleDrop(mh, dh); });
-    document.addEventListener("click", e => {
-      if (!e.target.closest(".os-menuwrap")) osCloseDrops();
+    // ---- start button + start menu ----
+    const sbtn = $("osStartBtn");
+    if (sbtn) sbtn.addEventListener("click", e => { e.stopPropagation(); osStartToggle(); });
+    const smenu = $("osStartMenu");
+    if (smenu) smenu.addEventListener("click", e => {
+      e.stopPropagation();
+      const b = e.target.closest("button");
+      if (!b) return;
+      if (b.dataset.app) { osStartClose(); osOpenApp(b.dataset.app); return; }
+      const c = b.dataset.c;
+      if (c === "help") { osStartClose(); toast("WINDO help: drag windows by the title bar, click start for apps, right-click the desktop for wallpaper and refresh."); }
+      else if (c === "run") { osStartClose(); osOpenApp("search"); }
+      else if (c === "logoff") { osStartClose(); osExitMode(); }
+      else if (c === "turnoff") { osStartClose(); osShutdownOpen(); }
     });
-    document.addEventListener("keydown", e => { if (e.key === "Escape") osCloseDrops(); });
+
+    // ---- All Programs flyout ----
+    const allp = $("osAllProg");
+    if (allp) allp.addEventListener("click", e => { e.stopPropagation(); osLpToggle(); });
+
+    // ---- turn off computer dialog ----
+    const sd = $("osShutdown");
+    if (sd) sd.addEventListener("click", e => {
+      e.stopPropagation();
+      const b = e.target.closest("button");
+      if (!b) return;
+      const a = b.dataset.sd;
+      if (a === "cancel") osShutdownClose();
+      else if (a === "stand") { osShutdownClose(); toast("Stand By \u2014 zzz. Click anywhere to wake."); }
+      else if (a === "off") {
+        osShutdownClose();
+        osLayer.classList.add("off");
+        setTimeout(() => { osExitMode(); osLayer.classList.remove("off"); }, 850);
+      } else if (a === "restart") {
+        osShutdownClose();
+        [...osOpen.keys()].forEach(osCloseApp);
+        osBoot();
+        toast("Restarting WINDO\u2026");
+      }
+    });
 
     const music = $("osMusicCard");
     if (music) music.addEventListener("click", () => { if (osOn) osOpenApp("spotify"); else showTab("spotify"); });
@@ -2607,35 +2760,25 @@
       osLayer.addEventListener("contextmenu", e => {
         if (!osOn) return;
         if (e.target.closest(".os-win") || e.target.closest(".os-ctx") ||
-            e.target.closest(".os-lp") || e.target.closest("input, textarea")) return;
+            e.target.closest(".os-lp") || e.target.closest(".os-startmenu") ||
+            e.target.closest("input, textarea")) return;
         e.preventDefault();
         osCtxShow(e.clientX, e.clientY);
       });
-      osLayer.addEventListener("click", () => osCtxHide());
-
-      // ---- parallax starfield ----
-      let px = 0, py = 0, pt = 0;
-      osLayer.addEventListener("mousemove", e => {
-        if (!osOn) return;
-        const now = Date.now();
-        if (now - pt < 40) return;          // throttle ~25fps
-        pt = now;
-        const nx = e.clientX / window.innerWidth - 0.5;
-        const ny = e.clientY / window.innerHeight - 0.5;
-        px = -nx * 26; py = -ny * 18;
-        const box = document.getElementById("osSnow");
-        if (box) {
-          box.style.setProperty("--px", px.toFixed(1) + "px");
-          box.style.setProperty("--py", py.toFixed(1) + "px");
-        }
+      // click anywhere on the shell closes popups
+      osLayer.addEventListener("click", () => {
+        osCtxHide();
+        if (smenu && !smenu.hidden) osStartClose();
       });
     }
 
-    // ---- Esc closes launchpad / context menu ----
+    // ---- Esc closes popups ----
     document.addEventListener("keydown", e => {
       if (e.key !== "Escape" || !osOn) return;
       const lp = document.getElementById("osLp");
       if (lp && lp.classList.contains("on")) { osLpClose(); return; }
+      if (smenu && !smenu.hidden) { osStartClose(); return; }
+      if (sd && !sd.hidden) { osShutdownClose(); return; }
       osCtxHide();
     });
 

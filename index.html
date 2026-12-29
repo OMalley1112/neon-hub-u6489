@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DeskHub — Web Workspace</title>
-<meta name="description" content="A lightweight web workspace: browse, watch, listen and chat from one page. No login, no install.">
+<title>WINDO — Web Desktop</title>
+<meta name="description" content="WINDO — a desktop in your browser: browse, watch, listen and chat from one page. No login, no install.">
 <meta name="robots" content="index, follow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23070a12'/><text y='.9em' font-size='84' x='6'>N</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23ffffff'/><rect x='12' y='12' width='36' height='36' fill='%23f14b3f'/><rect x='54' y='12' width='34' height='36' fill='%236cc644'/><rect x='12' y='54' width='36' height='34' fill='%232f7fe0'/><rect x='54' y='54' width='34' height='34' fill='%23ffc61a'/></svg>">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -28,13 +28,13 @@
 
   <header class="hero">
     <div class="hero-left">
-      <div class="logo">NEON<span class="logo-slash">/</span>ARCADE</div>
+      <div class="logo"><span class="win-flag"><i></i><i></i><i></i><i></i></span>WINDO</div>
       <div class="tagline">one tab &mdash; doom, video, music, chat</div>
     </div>
     <div class="hero-right">
       <span class="pill pill-live"><i class="dot"></i> LIVE</span>
       <span class="pill" id="heroClock">&mdash;</span>
-      <button class="pill pill-btn" id="osEnter" title="Desktop mode: widgets, dock and windows">&#9638; OS MODE</button>
+      <button class="pill pill-btn" id="osEnter" title="Open the WINDO desktop: start menu, taskbar, windows">&#128187; DESKTOP</button>
     </div>
   </header>
 
@@ -155,7 +155,7 @@
     <!-- ================= YOUTUBE ================= -->
     <section class="panel" id="panel-youtube">
       <div class="yt-head">
-        <div class="yt-brand"><span class="yt-mark"></span>NEON<span class="yt-brand-sub">Video</span></div>
+        <div class="yt-brand"><span class="yt-mark"></span>WINDO<span class="yt-brand-sub">Video</span></div>
         <div class="yt-search">
           <input id="ytInput" type="text" placeholder="Search" autocomplete="off">
           <button id="ytGo" title="Search" aria-label="Search">
@@ -196,7 +196,7 @@
     <!-- ================= SPOTIFY ================= -->
     <section class="panel" id="panel-spotify">
       <div class="yt-head">
-        <div class="yt-brand yt-brand-spotify"><span class="yt-mark yt-mark-green"></span>NEON<span class="yt-brand-sub">Music</span></div>
+        <div class="yt-brand yt-brand-spotify"><span class="yt-mark yt-mark-green"></span>WINDO<span class="yt-brand-sub">Music</span></div>
         <div class="yt-search">
           <input id="spInput" type="text" placeholder="Song, artist or lyric" autocomplete="off">
           <button id="spSearch" title="Search" aria-label="Search">
@@ -297,7 +297,7 @@
           <div class="chat-id">
             <div class="chat-avatar">N</div>
             <div class="chat-meta">
-              <div class="chat-name">NEON <span>AI</span></div>
+              <div class="chat-name">WINDO <span>AI</span></div>
               <div class="chat-status" id="aiStatus">online &middot; built into this site &middot; no account needed</div>
             </div>
           </div>
@@ -427,7 +427,7 @@
   </main>
 
   <footer>
-    DeskHub &mdash; everything runs in your browser, nothing is installed
+    WINDO &mdash; everything runs in your browser, nothing is installed
   </footer>
 
 </div>
@@ -479,49 +479,22 @@
   </div>
 </div>
 
-<!-- ================= OS MODE (desktop) ================= -->
+<!-- ================= OS MODE (WINDO desktop) ================= -->
 <div class="os-layer" id="osLayer" hidden>
 
-  <div class="os-sky" aria-hidden="true"></div>
-  <div class="os-snow" id="osSnow" aria-hidden="true"></div>
-
-  <div class="os-menubar">
-    <div class="os-mb-l">
-      <span class="os-logo">NEON<i>/</i>OS</span>
-      <div class="os-menuwrap">
-        <button class="os-menu" id="osMWindow" aria-haspopup="true">Window</button>
-        <div class="os-drop" id="osDropWindow" hidden></div>
-      </div>
-      <div class="os-menuwrap">
-        <button class="os-menu" id="osMHelp" aria-haspopup="true">Help</button>
-        <div class="os-drop" id="osDropHelp" hidden>
-          <b>Using OS mode</b>
-          <span>Drag a window by its title bar.</span>
-          <span>Red closes &middot; yellow hides &middot; green maximises.</span>
-          <span>Tap an app icon or search from the desktop.</span>
-          <span>Widgets are live &mdash; click Focus to log a session.</span>
-        </div>
-      </div>
-    </div>
-    <div class="os-mb-r">
-      <button class="os-gml" id="osGml" type="button">GET MORE LINKS</button>
-      <span class="os-pill" id="osNet">&#128268; online</span>
-      <span class="os-pill" id="osBatt">&#128267; &mdash;</span>
-      <button class="os-mode" id="osExit" title="Back to the tabbed site">CLEAN BROWSER</button>
-    </div>
-  </div>
+  <div class="os-sky" aria-hidden="true"><canvas id="osWallC"></canvas></div>
 
   <div class="os-desk" id="osDesk">
 
-    <!-- desktop home: centered search + app icons over the wallpaper -->
-    <div class="os-home" id="osHome">
-      <form class="os-search" id="osSearchForm" autocomplete="off">
-        <svg class="os-search-i" viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
-        <input id="osSearchIn" type="text" placeholder="Search the web or type a URL" spellcheck="false">
-        <button class="os-search-go" type="submit" title="Search">&#8594;</button>
-      </form>
-      <div class="os-dock" id="osDock"></div>
-    </div>
+    <!-- desktop icons (left column, XP style) -->
+    <div class="os-icons" id="osIcons"></div>
+
+    <!-- search lives off-screen until the Search window borrows it -->
+    <form class="os-search" id="osSearchForm" autocomplete="off">
+      <svg class="os-search-i" viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      <input id="osSearchIn" type="text" placeholder="Search the web or type a URL" spellcheck="false">
+      <button class="os-search-go" type="submit" title="Search">&#8594;</button>
+    </form>
 
     <!-- widgets -->
     <div class="os-grid" id="osGrid">
@@ -566,10 +539,70 @@
     <!-- windows are created here -->
     <div class="os-wins" id="osWins"></div>
 
-    <div class="os-status">
-      <span class="os-st-l">NEON/OS <i>&middot;</i> <span id="osSDay">&mdash;</span></span>
-      <span class="os-st-r">&#128266; &#128246; &#128268; &#128267; <b id="osSTime">--:--</b></span>
+    <!-- start menu (XP Luna) -->
+    <div class="os-startmenu" id="osStartMenu" hidden>
+      <div class="os-sm-head">
+        <span class="os-sm-ava">&#128187;</span>
+        <span class="os-sm-user">WINDO User</span>
+      </div>
+      <div class="os-sm-body">
+        <div class="os-sm-left">
+          <button class="os-sm-item" data-app="browser" type="button"><i>&#127760;</i><span>Internet<b>WINDO Browser</b></span></button>
+          <button class="os-sm-item" data-app="games" type="button"><i>&#127918;</i><span>Games<b>Arcade + crazy games</b></span></button>
+          <div class="os-sm-sep"></div>
+          <button class="os-sm-item" data-app="doom" type="button"><i>&#128128;</i><span>DOOM 1993</span></button>
+          <button class="os-sm-item" data-app="youtube" type="button"><i>&#9654;</i><span>WINDO Video</span></button>
+          <button class="os-sm-item" data-app="spotify" type="button"><i>&#9834;</i><span>WINDO Music</span></button>
+          <button class="os-sm-item" data-app="tiktok" type="button"><i>&#127909;</i><span>TikTok Feed</span></button>
+          <button class="os-sm-item" data-app="ai" type="button"><i>&#10022;</i><span>WINDO AI</span></button>
+          <button class="os-sm-all" id="osAllProg" type="button">All Programs <span>&#9654;</span></button>
+        </div>
+        <div class="os-sm-right">
+          <button data-app="links" type="button"><i>&#128279;</i>Get More Links</button>
+          <div class="os-sm-rsep"></div>
+          <button data-app="settings" type="button"><i>&#9881;</i>Control Panel</button>
+          <button data-app="search" type="button"><i>&#128269;</i>Search</button>
+          <button data-app="calendar" type="button"><i>&#128197;</i>Calendar</button>
+          <button data-app="weather" type="button"><i>&#9729;&#65039;</i>Weather</button>
+          <div class="os-sm-rsep"></div>
+          <button data-c="help" type="button"><i>&#10067;</i>Help and Support</button>
+          <button data-c="run" type="button"><i>&#9654;</i>Run&hellip;</button>
+        </div>
+      </div>
+      <div class="os-sm-foot">
+        <button class="os-sm-log" data-c="logoff" type="button"><i>&#128273;</i>Log Off</button>
+        <button class="os-sm-off" data-c="turnoff" type="button"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 3.5v8"/><path d="M6.6 7a7.4 7.4 0 1 0 10.8 0"/></svg></i>Turn Off Computer</button>
+      </div>
     </div>
+
+    <!-- taskbar (XP Luna) -->
+    <div class="os-taskbar">
+      <button class="os-start" id="osStartBtn" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="win-flag"><i></i><i></i><i></i><i></i></span><b>start</b>
+      </button>
+      <div class="os-tasks" id="osTasks"></div>
+      <div class="os-tray">
+        <span class="os-tray-i" id="osNet" title="Network: online">&#128268;</span>
+        <span class="os-tray-i" id="osBatt" title="Battery">&#128267;</span>
+        <span class="os-tray-i" title="Volume">&#128266;</span>
+        <span class="os-tray-time" id="osSTime">--:--</span>
+        <span id="osSDay" hidden>&mdash;</span>
+      </div>
+    </div>
+
+    <!-- turn off computer -->
+    <div class="os-shutdown" id="osShutdown" hidden>
+      <div class="os-sd-box">
+        <div class="os-sd-head">Turn off computer</div>
+        <div class="os-sd-body">
+          <button class="os-sd-b" data-sd="stand" type="button"><i class="sd-stand">&#9789;</i><span>Stand By</span></button>
+          <button class="os-sd-b" data-sd="off" type="button"><i class="sd-off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 3.5v8"/><path d="M6.6 7a7.4 7.4 0 1 0 10.8 0"/></svg></i><span>Turn Off</span></button>
+          <button class="os-sd-b" data-sd="restart" type="button"><i class="sd-restart">&#8635;</i><span>Restart</span></button>
+        </div>
+        <div class="os-sd-foot"><button class="os-sd-cancel" data-sd="cancel" type="button">Cancel</button></div>
+      </div>
+    </div>
+
   </div>
 </div>
 

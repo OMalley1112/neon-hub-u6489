@@ -1,5 +1,5 @@
 # ============================================================
-#  publish.ps1 — NEON ARCADE link rotator + publisher
+#  publish.ps1 - WINDO link rotator + publisher
 #
 #  Run with no arguments to get a BRAND-NEW site address (use this
 #  when the school blocks the current one). Old links keep working.
@@ -15,7 +15,7 @@
 param([string]$Name, [switch]$NoEmail)
 
 $site = $PSScriptRoot
-Write-Host "NEON ARCADE publisher" -ForegroundColor Cyan
+Write-Host "WINDO publisher" -ForegroundColor Cyan
 
 # --- which GitHub account? -----------------------------------
 $owner = (gh api user --jq .login 2>$null)
@@ -80,7 +80,7 @@ for ($i = 0; $i -lt 30; $i++) {
     Start-Sleep -Seconds 4
     try {
         $r = Invoke-WebRequest -Uri $newLink -UseBasicParsing -TimeoutSec 10 -ErrorAction Stop
-        if ($r.StatusCode -eq 200 -and $r.Content -match "DeskHub") { $live = $true; break }
+        if ($r.StatusCode -eq 200 -and $r.Content -match "WINDO") { $live = $true; break }
     } catch { }
 }
 if ($live) { Write-Host "LIVE -> $newLink" -ForegroundColor Green }
@@ -93,7 +93,7 @@ if (-not $NoEmail) {
         try {
             $cfg = Get-Content $cfgPath -Raw -Encoding UTF8 | ConvertFrom-Json
             $mail = New-Object System.Net.Mail.MailMessage($cfg.smtpUser, $cfg.to)
-            $mail.Subject = "NEON ARCADE new link"
+            $mail.Subject = "WINDO new link"
             $body = "New link: $newLink"
             if ($oldLink -and $oldLink -ne $newLink) { $body += "`nPrevious (still alive): $oldLink" }
             $mail.Body = $body
